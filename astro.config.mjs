@@ -9,6 +9,11 @@ import netlify from '@astrojs/netlify';
 // https://astro.build/config
 export default defineConfig({
   site: 'https://chriswray.dev',
-  adapter: netlify(),
+  adapter: netlify({
+    // Avoid Deno Edge Functions local server (flaky / crashes astro dev)
+    devFeatures: {
+      edgeFunctions: false,
+    },
+  }),
   integrations: [react(), markdoc(), keystatic(), sitemap()],
 });
