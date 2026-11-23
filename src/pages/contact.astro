@@ -1,0 +1,69 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getContact, getSiteSettings } from '../lib/content';
+
+const contact = await getContact();
+const site = await getSiteSettings();
+---
+
+<BaseLayout title="Contact" description="Get in touch with Christopher Wray about a product, marketing site, or related work.">
+  <section class="page-hero">
+    <div class="container">
+      <h1>{contact.heading}</h1>
+      <p>{contact.blurb}</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0;">
+    <div class="container contact-layout">
+      <dl class="contact-details">
+        <div class="contact-details__row">
+          <dt>Email</dt>
+          <dd>
+            <a href={`mailto:${contact.email}`}><strong>{contact.email}</strong></a>
+          </dd>
+        </div>
+        {
+          site.github && (
+            <div class="contact-details__row">
+              <dt>GitHub</dt>
+              <dd>
+                <a href={site.github} rel="noopener noreferrer">
+                  {site.github.replace('https://', '')}
+                </a>
+              </dd>
+            </div>
+          )
+        }
+      </dl>
+
+      {
+        contact.formEnabled && (
+          <form class="contact-form" name="contact" method="POST" netlify netlify-honeypot="bot-field">
+            <input type="hidden" name="form-name" value="contact" />
+            <p class="sr-only">
+              <label>
+                Don’t fill this out: <input name="bot-field" />
+              </label>
+            </p>
+            <label>
+              <span class="field-label">Name</span>
+              <input type="text" name="name" required autocomplete="name" />
+            </label>
+            <label>
+              <span class="field-label">Email</span>
+              <input type="email" name="email" required autocomplete="email" />
+            </label>
+            <label>
+              <span class="field-label">Message</span>
+              <textarea name="message" required />
+            </label>
+            <button class="btn btn--primary" type="submit">
+              Send message
+            </button>
+          </form>
+        )
+      }
+    </div>
+  </section>
+</BaseLayout>
