@@ -829,3 +829,12 @@ p:last-child {
   color: var(--color-field);
   background: color-mix(in srgb, var(--color-field) 8%, transparent);
 }
+
+.project-card[hidden] {
+  display: none;
+}
+
+.work-empty {
+  margin-top: var(--space-5);
+  color: var(--color-muted);
+}

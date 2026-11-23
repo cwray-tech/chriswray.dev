@@ -5,11 +5,9 @@ import { getAllProjects } from '../../lib/content';
 import type { ProjectType } from '../../types/content';
 
 const allProjects = await getAllProjects();
-const filter = Astro.url.searchParams.get('type');
 const types: Array<ProjectType | 'All'> = ['All', 'Product', 'Marketing site', 'Tool', 'Open source'];
-const active = (types.includes(filter as ProjectType) ? filter : 'All') as ProjectType | 'All';
-const projects =
-  active === 'All' ? allProjects : allProjects.filter((project) => project.type === active);
+const availableTypes = new Set(allProjects.map((project) => project.type));
+const filterTypes = types.filter((type) => type === 'All' || availableTypes.has(type));
 ---
 
 <BaseLayout
@@ -25,29 +23,60 @@ const projects =
 
   <section class="section" style="padding-top: 0;">
     <div class="container">
-      <div class="filter-bar" role="navigation" aria-label="Filter by type">
+      <div class="filter-bar" role="navigation" aria-label="Filter by type" data-work-filters>
         {
-          types.map((type) => {
+          filterTypes.map((type) => {
             const href = type === 'All' ? '/work' : `/work?type=${encodeURIComponent(type)}`;
             return (
-              <a href={href} aria-current={active === type ? 'page' : undefined}>
+              <a href={href} data-filter={type}>
                 {type}
               </a>
             );
           })
         }
       </div>
-      <div class="project-list">
+      <div class="project-list" data-work-list>
         {
-          projects.length > 0 ? (
-            projects.map((project, index) => (
-              <ProjectCard project={project} index={index + 1} />
-            ))
-          ) : (
-            <p>No projects in this filter yet.</p>
-          )
+          allProjects.map((project, index) => (
+            <ProjectCard project={project} index={index + 1} />
+          ))
         }
       </div>
+      <p class="work-empty" data-work-empty hidden>No projects in this filter yet.</p>
     </div>
   </section>
 </BaseLayout>
+
+<script>
+  function applyWorkFilter() {
+    const params = new URLSearchParams(window.location.search);
+    const active = params.get('type') || 'All';
+    const cards = document.querySelectorAll<HTMLElement>('[data-project-type]');
+    const links = document.querySelectorAll<HTMLAnchorElement>('[data-work-filters] [data-filter]');
+    const empty = document.querySelector<HTMLElement>('[data-work-empty]');
+    let visible = 0;
+
+    cards.forEach((card) => {
+      const type = card.dataset.projectType || '';
+      const show = active === 'All' || type === active;
+      card.hidden = !show;
+      if (show) {
+        visible += 1;
+        const index = card.querySelector('.project-card__index');
+        if (index) index.textContent = String(visible).padStart(2, '0');
+      }
+    });
+
+    links.forEach((link) => {
+      const isActive = link.dataset.filter === active;
+      if (isActive) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    });
+
+    if (empty) empty.hidden = visible > 0;
+  }
+
+  applyWorkFilter();
+  document.addEventListener('astro:page-load', applyWorkFilter);
+  window.addEventListener('popstate', applyWorkFilter);
+</script>
