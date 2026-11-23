@@ -40,7 +40,9 @@ const projects =
       <div class="project-list">
         {
           projects.length > 0 ? (
-            projects.map((project) => <ProjectCard project={project} />)
+            projects.map((project, index) => (
+              <ProjectCard project={project} index={index + 1} />
+            ))
           ) : (
             <p>No projects in this filter yet.</p>
           )

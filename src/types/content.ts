@@ -65,6 +65,7 @@ export type HomeContent = {
 export type AboutContent = {
   intro: string;
   currently: string;
+  portrait: string | null;
   skillsHeading: string;
   skillGroups: readonly {
     label: string;

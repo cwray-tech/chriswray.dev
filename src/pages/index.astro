@@ -10,8 +10,18 @@ const featured = await getFeaturedProjects();
 
 <BaseLayout title={site.defaultSeoTitle} description={site.defaultSeoDescription}>
   <section class="hero" aria-label="Introduction">
-    <div class="hero__atmosphere" aria-hidden="true"></div>
+    <div class="hero__media" aria-hidden="true">
+      <img
+        src="/images/hero-basin-dusk.jpg"
+        alt=""
+        width="1280"
+        height="720"
+        fetchpriority="high"
+      />
+    </div>
+    <div class="hero__veil" aria-hidden="true"></div>
     <div class="hero__inner">
+      <p class="hero__place">Pasco, Washington</p>
       <h1 class="hero__brand">{home.heroTitle}</h1>
       <p class="hero__lead">{home.heroLead}</p>
       <div class="hero__actions">
@@ -27,7 +37,11 @@ const featured = await getFeaturedProjects();
       <h2 class="section__title">{home.featuredHeading}</h2>
       <p class="section__lead">{home.featuredLead}</p>
       <div class="project-list">
-        {featured.map((project) => <ProjectCard project={project} />)}
+        {
+          featured.map((project, index) => (
+            <ProjectCard project={project} index={index + 1} />
+          ))
+        }
       </div>
     </div>
   </section>
@@ -54,7 +68,7 @@ const featured = await getFeaturedProjects();
     <section class="cta-band">
       <h2>{home.ctaHeading}</h2>
       <p>{home.ctaBody}</p>
-      <a class="btn btn--primary" href={home.ctaHref}>{home.ctaLabel}</a>
+      <a class="btn btn--on-dark" href={home.ctaHref}>{home.ctaLabel}</a>
     </section>
   </div>
 </BaseLayout>

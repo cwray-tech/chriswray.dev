@@ -3,12 +3,15 @@ import type { ProjectEntry } from '../types/content';
 
 type Props = {
   project: ProjectEntry;
+  index?: number;
 };
 
-const { project } = Astro.props;
+const { project, index } = Astro.props;
+const label = typeof index === 'number' ? String(index).padStart(2, '0') : null;
 ---
 
 <a class="project-card" href={`/work/${project.slug}`}>
+  {label && <div class="project-card__index" aria-hidden="true">{label}</div>}
   <div class="project-card__meta">{project.type}</div>
   <div>
     <h3 class="project-card__title">{project.title}</h3>

@@ -161,6 +161,11 @@ export default config({
       schema: {
         intro: fields.text({ label: 'Intro', multiline: true }),
         currently: fields.text({ label: 'Currently' }),
+        portrait: fields.image({
+          label: 'Portrait',
+          directory: 'public/images',
+          publicPath: '/images/',
+        }),
         skillsHeading: fields.text({ label: 'Skills heading' }),
         skillGroups: fields.array(
           fields.object({

@@ -78,6 +78,7 @@ export async function getAbout(): Promise<AboutContent> {
   return {
     intro: asString(about?.intro),
     currently: asString(about?.currently),
+    portrait: about?.portrait ?? null,
     skillsHeading: asString(about?.skillsHeading, 'How I work'),
     skillGroups: (about?.skillGroups ?? []).map((group) => ({
       label: asString(group.label),

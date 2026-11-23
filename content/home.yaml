@@ -1,27 +1,37 @@
 heroTitle: Christopher Wray
 heroLead: >-
-  I build software for businesses that grow things, move dirt, and serve
-  members — clear systems with a human edge.
+  I’m passionate about product. My main goal is to build useful tools that help
+  people solve real world problems.
 primaryCtaLabel: See the work
 primaryCtaHref: /work
 secondaryCtaLabel: Get in touch
 secondaryCtaHref: /contact
 featuredHeading: Selected work
 featuredLead: >-
-  A few recent builds: a club Hub platform, a wholesale nursery product, farm
-  ops software, and the marketing sites that go with them.
-passionsHeading: What I care about
+  A few things I’ve been building lately — a club Hub platform, Northstead for
+  wholesale nursery ops (with the Garden Gate site in front of it), farm
+  software, and other marketing sites along the way.
+passionsHeading: What I’m passionate about
 passions:
-  - title: Operational software for growers
-    body: Inventory, orders, and farm workflows that match how the work actually happens.
+  - title: Product that helps
+    body: >-
+      My main goal is to build useful tools for people — software that solves
+      real world problems, not demos that look good and sit unused.
     href: /work/northstead
-  - title: Marketing sites for real businesses
-    body: Calm Astro sites with a CMS editors can trust — not another template graveyard.
-    href: /work/garden-gate
-  - title: AI that removes paperwork
-    body: Imports, content tools, and assistants that cut grunt work without replacing craft.
+  - title: Tools for real work
+    body: >-
+      A lot of that shows up in nurseries, farms, and clubs — inventory, orders,
+      logs, membership. Things people reach for in the middle of a workday.
+    href: /work/the-st-james
+  - title: Less busywork
+    body: >-
+      When AI helps, I like using it to clear paperwork — imports, logs,
+      content — so people can stay on the work that matters.
     href: /work/havenly
-ctaHeading: Want to talk through a project?
-ctaBody: Happy to compare notes on product platforms, nursery ops, or a marketing rebuild.
+
+ctaHeading: Want to talk?
+ctaBody: >-
+  If you’re working on a product or a tool for a real business, I’d love to hear
+  about it.
 ctaLabel: Contact me
 ctaHref: /contact
