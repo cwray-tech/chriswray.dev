@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import MarkdocContent from '../components/MarkdocContent.astro';
+import { getAbout } from '../lib/content';
+
+const about = await getAbout();
+---
+
+<BaseLayout
+  title="About"
+  description="About Christopher Wray — platforms for clubs, products for nurseries and farms, and marketing sites for real businesses."
+>
+  <section class="page-hero">
+    <div class="container container--narrow">
+      <h1>About</h1>
+      <p>{about.intro}</p>
+      {about.currently && <p class="currently">{about.currently}</p>}
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0;">
+    <div class="container container--narrow">
+      <MarkdocContent source={about.body} />
+
+      <h2 class="section__title" style="margin-top: 3rem; font-size: var(--text-xl);">
+        {about.skillsHeading}
+      </h2>
+      <div class="skill-groups">
+        {
+          about.skillGroups.map((group) => (
+            <div class="skill-group">
+              <h3>{group.label}</h3>
+              <p>{group.items}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>

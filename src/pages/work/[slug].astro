@@ -1,0 +1,68 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import MarkdocContent from '../../components/MarkdocContent.astro';
+import { getAllProjects, getProject } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const projects = await getAllProjects();
+  return projects.map((project) => ({
+    params: { slug: project.slug },
+  }));
+}
+
+const { slug } = Astro.params;
+const project = slug ? await getProject(slug) : null;
+
+if (!project) {
+  return Astro.redirect('/work');
+}
+---
+
+<BaseLayout title={project.seo.title || project.title} description={project.seo.description || project.summary}>
+  <section class="page-hero">
+    <div class="container">
+      <p class="section__eyebrow">{project.type} · {project.status}</p>
+      <h1>{project.title}</h1>
+      <p>{project.summary}</p>
+      {
+        project.role && (
+          <p style="margin-top: 1rem; color: var(--color-ink-soft); font-size: var(--text-sm);">
+            Role: {project.role}
+          </p>
+        )
+      }
+      {
+        project.stack.length > 0 && (
+          <ul class="stack-list">
+            {project.stack.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        )
+      }
+      {
+        project.links.length > 0 && (
+          <div class="project-links">
+            {project.links.map(
+              (link) =>
+                link.url && (
+                  <a class="btn btn--ghost" href={link.url} rel="noopener noreferrer">
+                    {link.label}
+                  </a>
+                ),
+            )}
+          </div>
+        )
+      }
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0;">
+    <div class="container">
+      <MarkdocContent source={project.body} />
+      <p style="margin-top: 3rem;">
+        <a href="/work">← All work</a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>

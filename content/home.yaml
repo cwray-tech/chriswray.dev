@@ -1,0 +1,27 @@
+heroTitle: Christopher Wray
+heroLead: >-
+  I build software for businesses that grow things, move dirt, and serve
+  members — clear systems with a human edge.
+primaryCtaLabel: See the work
+primaryCtaHref: /work
+secondaryCtaLabel: Get in touch
+secondaryCtaHref: /contact
+featuredHeading: Selected work
+featuredLead: >-
+  A few recent builds: a club Hub platform, a wholesale nursery product, farm
+  ops software, and the marketing sites that go with them.
+passionsHeading: What I care about
+passions:
+  - title: Operational software for growers
+    body: Inventory, orders, and farm workflows that match how the work actually happens.
+    href: /work/northstead
+  - title: Marketing sites for real businesses
+    body: Calm Astro sites with a CMS editors can trust — not another template graveyard.
+    href: /work/garden-gate
+  - title: AI that removes paperwork
+    body: Imports, content tools, and assistants that cut grunt work without replacing craft.
+    href: /work/havenly
+ctaHeading: Want to talk through a project?
+ctaBody: Happy to compare notes on product platforms, nursery ops, or a marketing rebuild.
+ctaLabel: Contact me
+ctaHref: /contact

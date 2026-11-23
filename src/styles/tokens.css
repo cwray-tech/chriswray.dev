@@ -1,0 +1,44 @@
+:root {
+  /* Orchard dusk — cool paper, deep ink, forest accent (not GG teal, not purple) */
+  --color-ink: #141816;
+  --color-ink-soft: #2a312c;
+  --color-paper: #e8ebe4;
+  --color-paper-deep: #d9ded3;
+  --color-mist: #c5cdc0;
+  --color-leaf: #2f4a3c;
+  --color-leaf-bright: #3f6350;
+  --color-copper: #7a5336;
+  --color-muted: #5c655e;
+  --color-line: color-mix(in srgb, var(--color-ink) 12%, transparent);
+  --color-focus: var(--color-leaf);
+
+  --font-display: 'Instrument Serif', 'Times New Roman', serif;
+  --font-body: 'Manrope', 'Segoe UI', sans-serif;
+
+  --text-xs: clamp(0.75rem, 0.7rem + 0.2vw, 0.8125rem);
+  --text-sm: clamp(0.875rem, 0.82rem + 0.25vw, 0.9375rem);
+  --text-base: clamp(1rem, 0.95rem + 0.3vw, 1.125rem);
+  --text-lg: clamp(1.125rem, 1rem + 0.5vw, 1.35rem);
+  --text-xl: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
+  --text-2xl: clamp(2.25rem, 1.6rem + 2.4vw, 3.5rem);
+  --text-3xl: clamp(2.75rem, 1.8rem + 3.5vw, 4.75rem);
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --space-9: 7rem;
+
+  --width-content: 68rem;
+  --width-narrow: 40rem;
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --header-height: 4.25rem;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --shadow-soft: 0 18px 50px color-mix(in srgb, var(--color-ink) 10%, transparent);
+}

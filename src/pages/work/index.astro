@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { getAllProjects } from '../../lib/content';
+import type { ProjectType } from '../../types/content';
+
+const allProjects = await getAllProjects();
+const filter = Astro.url.searchParams.get('type');
+const types: Array<ProjectType | 'All'> = ['All', 'Product', 'Marketing site', 'Tool', 'Open source'];
+const active = (types.includes(filter as ProjectType) ? filter : 'All') as ProjectType | 'All';
+const projects =
+  active === 'All' ? allProjects : allProjects.filter((project) => project.type === active);
+---
+
+<BaseLayout
+  title="Work"
+  description="Selected product and marketing-site work from Christopher Wray — platforms, nursery ops, and Astro sites."
+>
+  <section class="page-hero">
+    <div class="container">
+      <h1>Work</h1>
+      <p>Products and marketing sites I’ve shipped lately — filter by type if you want a narrower cut.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0;">
+    <div class="container">
+      <div class="filter-bar" role="navigation" aria-label="Filter by type">
+        {
+          types.map((type) => {
+            const href = type === 'All' ? '/work' : `/work?type=${encodeURIComponent(type)}`;
+            return (
+              <a href={href} aria-current={active === type ? 'page' : undefined}>
+                {type}
+              </a>
+            );
+          })
+        }
+      </div>
+      <div class="project-list">
+        {
+          projects.length > 0 ? (
+            projects.map((project) => <ProjectCard project={project} />)
+          ) : (
+            <p>No projects in this filter yet.</p>
+          )
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>
