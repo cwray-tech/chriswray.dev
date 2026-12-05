@@ -9,6 +9,9 @@ import netlify from '@astrojs/netlify';
 // https://astro.build/config
 export default defineConfig({
   site: 'https://chriswray.dev',
+  redirects: {
+    '/work/havenly': '/work/tierra-ag',
+  },
   adapter: netlify({
     // Avoid Deno Edge Functions local server (flaky / crashes astro dev)
     devFeatures: {
