@@ -16,9 +16,12 @@ pages work normally, but the live admin does not.
 
 ### 1. Create the GitHub App
 
-1. Run `npm install`, then `npm run dev:github`.
+1. Run `npm install`, stop any running dev server with `npx astro dev stop`, then run
+   `npm run dev:github`.
 2. Open http://127.0.0.1:4321/keystatic/setup. Use `127.0.0.1`, not `localhost`.
-3. Set **Deployed App URL** to `https://chriswray.dev`. This registers the live sign-in URL.
+3. Copy `https://chriswray.dev` and **paste** it into **Deployed App URL**. Do not type it:
+   Keystatic crashes to a blank page on a partly typed URL. Reload if that happens. This
+   registers the live sign-in URL.
 4. Leave **GitHub organization** blank, because `cwray-tech` is a personal account.
 5. Click **Create GitHub App** and confirm on GitHub. App names are unique across GitHub,
    so change the name if it is taken.
