@@ -6,6 +6,7 @@ import type {
   ContactContent,
   HomeContent,
   NavLink,
+  PostEntry,
   ProjectEntry,
   SiteSettings,
 } from '../types/content';
@@ -141,4 +142,36 @@ export async function getFeaturedProjects(): Promise<ProjectEntry[]> {
 
 export async function getProject(slug: string): Promise<ProjectEntry | null> {
   return mapProject(slug);
+}
+
+async function mapPost(slug: string): Promise<PostEntry | null> {
+  const post = await reader.collections.posts.read(slug);
+  if (!post) return null;
+  const body = await post.body();
+  return {
+    slug,
+    title: asString(post.title, slug),
+    summary: asString(post.summary),
+    publishedDate: post.publishedDate,
+    cover: post.cover,
+    coverAlt: asString(post.coverAlt),
+    seo: {
+      title: asString(post.seo?.title, post.title),
+      description: asString(post.seo?.description, post.summary),
+    },
+    body: renderMarkdocHtml(body),
+  };
+}
+
+/** All posts, newest first. */
+export async function getAllPosts(): Promise<PostEntry[]> {
+  const slugs = await reader.collections.posts.list();
+  const posts = await Promise.all(slugs.map((slug) => mapPost(slug)));
+  return posts
+    .filter((post): post is PostEntry => post !== null)
+    .sort((a, b) => b.publishedDate.localeCompare(a.publishedDate) || a.title.localeCompare(b.title));
+}
+
+export async function getPost(slug: string): Promise<PostEntry | null> {
+  return mapPost(slug);
 }

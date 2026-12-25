@@ -1,0 +1,20 @@
+---
+import PostDate from './PostDate.astro';
+import type { PostEntry } from '../types/content';
+
+type Props = {
+  post: PostEntry;
+};
+
+const { post } = Astro.props;
+---
+
+<a class="post-card" href={`/posts/${post.slug}`}>
+  {post.cover && <img class="post-card__cover" src={post.cover} alt="" loading="lazy" />}
+  <div class="post-card__body">
+    <PostDate class="post-card__date" date={post.publishedDate} />
+    <h2 class="post-card__title">{post.title}</h2>
+    {post.summary && <p class="post-card__summary">{post.summary}</p>}
+    <span class="post-card__more" aria-hidden="true">Read post →</span>
+  </div>
+</a>
