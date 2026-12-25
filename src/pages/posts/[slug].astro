@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import MarkdocContent from '../../components/MarkdocContent.astro';
+import PostDate from '../../components/PostDate.astro';
+import { getAllPosts, getPost } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const posts = await getAllPosts();
+  return posts.map((post) => ({
+    params: { slug: post.slug },
+  }));
+}
+
+const { slug } = Astro.params;
+const post = slug ? await getPost(slug) : null;
+
+if (!post) {
+  return Astro.redirect('/posts');
+}
+---
+
+<BaseLayout
+  title={post.seo.title || post.title}
+  description={post.seo.description || post.summary || undefined}
+  ogImage={post.cover ?? undefined}
+>
+  <article>
+    <header class="page-hero">
+      <div class="container">
+        <p class="section__eyebrow"><PostDate date={post.publishedDate} /></p>
+        <h1>{post.title}</h1>
+        {post.summary && <p>{post.summary}</p>}
+      </div>
+    </header>
+
+    <div class="section" style="padding-top: 0;">
+      <div class="container">
+        {post.cover && <img class="post-cover" src={post.cover} alt={post.coverAlt} />}
+        <MarkdocContent source={post.body} />
+        <p style="margin-top: 3rem;">
+          <a href="/posts">← All posts</a>
+        </p>
+      </div>
+    </div>
+  </article>
+</BaseLayout>

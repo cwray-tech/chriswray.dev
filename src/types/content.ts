@@ -26,6 +26,21 @@ export type ProjectEntry = {
   body: string;
 };
 
+export type PostEntry = {
+  slug: string;
+  title: string;
+  summary: string;
+  /** ISO calendar date, e.g. 2026-01-31 */
+  publishedDate: string;
+  cover: string | null;
+  coverAlt: string;
+  seo: {
+    title: string;
+    description: string;
+  };
+  body: string;
+};
+
 export type NavLink = {
   label: string;
   href: string;

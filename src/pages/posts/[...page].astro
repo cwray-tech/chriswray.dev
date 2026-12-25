@@ -1,0 +1,49 @@
+---
+import type { GetStaticPaths, Page } from 'astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Pagination from '../../components/Pagination.astro';
+import PostCard from '../../components/PostCard.astro';
+import { getAllPosts } from '../../lib/content';
+import type { PostEntry } from '../../types/content';
+
+export const getStaticPaths = (async ({ paginate }) => {
+  return paginate(await getAllPosts(), { pageSize: 9 });
+}) satisfies GetStaticPaths;
+
+type Props = {
+  page: Page<PostEntry>;
+};
+
+const { page } = Astro.props;
+const title = page.currentPage > 1 ? `Posts, page ${page.currentPage}` : 'Posts';
+---
+
+<BaseLayout title={title} description="Posts from Christopher Wray.">
+  <section class="page-hero">
+    <div class="container">
+      <h1>Posts</h1>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0;">
+    <div class="container">
+      {
+        page.data.length > 0 ? (
+          <div class="post-grid">
+            {page.data.map((post) => (
+              <PostCard post={post} />
+            ))}
+          </div>
+        ) : (
+          <p class="posts-empty">No posts yet.</p>
+        )
+      }
+      <Pagination
+        currentPage={page.currentPage}
+        lastPage={page.lastPage}
+        prevUrl={page.url.prev}
+        nextUrl={page.url.next}
+      />
+    </div>
+  </section>
+</BaseLayout>

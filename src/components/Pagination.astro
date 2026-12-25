@@ -1,0 +1,30 @@
+---
+type Props = {
+  currentPage: number;
+  lastPage: number;
+  prevUrl?: string;
+  nextUrl?: string;
+};
+
+const { currentPage, lastPage, prevUrl, nextUrl } = Astro.props;
+---
+
+{
+  lastPage > 1 && (
+    <nav class="pagination" aria-label="Pagination">
+      {prevUrl && (
+        <a href={prevUrl} rel="prev">
+          ← Newer
+        </a>
+      )}
+      <span class="pagination__status">
+        Page {currentPage} of {lastPage}
+      </span>
+      {nextUrl && (
+        <a class="pagination__next" href={nextUrl} rel="next">
+          Older →
+        </a>
+      )}
+    </nav>
+  )
+}

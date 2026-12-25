@@ -1,9 +1,13 @@
 import { config, fields, collection, singleton } from '@keystatic/core';
 
+// The deployed admin commits to GitHub; `npm run dev` edits the files on disk.
+// `npm run dev:github` opts a local server into GitHub mode (see docs/keystatic-github.md).
+const useGitHub = import.meta.env.PROD || import.meta.env.PUBLIC_KEYSTATIC_STORAGE === 'github';
+
 export default config({
-  storage: {
-    kind: 'local',
-  },
+  storage: useGitHub
+    ? { kind: 'github', repo: { owner: 'cwray-tech', name: 'chriswray.dev' } }
+    : { kind: 'local' },
   collections: {
     projects: collection({
       label: 'Projects',
@@ -71,6 +75,49 @@ export default config({
           description: fields.text({ label: 'SEO description', multiline: true }),
         }),
         body: fields.markdoc({ label: 'Case study' }),
+      },
+    }),
+    posts: collection({
+      label: 'Posts',
+      slugField: 'title',
+      path: 'content/posts/*',
+      format: { contentField: 'body' },
+      entryLayout: 'content',
+      columns: ['title', 'publishedDate'],
+      schema: {
+        title: fields.slug({ name: { label: 'Title', validation: { isRequired: true } } }),
+        summary: fields.text({
+          label: 'Summary',
+          description: 'Shown on the post card and at the top of the post.',
+          multiline: true,
+        }),
+        publishedDate: fields.date({
+          label: 'Published date',
+          defaultValue: { kind: 'today' },
+          validation: { isRequired: true },
+        }),
+        cover: fields.image({
+          label: 'Cover',
+          directory: 'public/images/posts',
+          publicPath: '/images/posts/',
+        }),
+        coverAlt: fields.text({
+          label: 'Cover alt text',
+          description: 'Describe the cover image, or leave blank if it is decorative.',
+        }),
+        seo: fields.object({
+          title: fields.text({ label: 'SEO title' }),
+          description: fields.text({ label: 'SEO description', multiline: true }),
+        }),
+        body: fields.markdoc({
+          label: 'Post',
+          options: {
+            image: {
+              directory: 'public/images/posts',
+              publicPath: '/images/posts/',
+            },
+          },
+        }),
       },
     }),
   },
