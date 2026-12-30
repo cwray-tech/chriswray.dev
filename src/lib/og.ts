@@ -86,7 +86,8 @@ export async function renderOgImage(title: string): Promise<Uint8Array<ArrayBuff
       height: OG_HEIGHT,
       flexDirection: 'column',
       justifyContent: 'space-between',
-      padding: '72px 80px',
+      // LinkedIn's mobile cards crop about 110px off each side.
+      padding: '72px 160px',
       backgroundColor: '#ece9e2',
       borderBottom: '20px solid #3a4f3c',
     },
