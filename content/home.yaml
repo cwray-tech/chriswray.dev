@@ -1,37 +1,32 @@
 heroTitle: Christopher Wray
 heroLead: >-
-  I’m passionate about product. My main goal is to build useful tools that help
-  people solve real world problems.
-primaryCtaLabel: See the work
+  I'm passionate about product. I build software for nurseries, farms, and
+  clubs.
+primaryCtaLabel: See my work
 primaryCtaHref: /work
-secondaryCtaLabel: Get in touch
+secondaryCtaLabel: Contact me
 secondaryCtaHref: /contact
-featuredHeading: Selected work
-featuredLead: >-
-  A few things I’ve been building lately — a club Hub platform, Northstead for
-  wholesale nursery ops (with the Garden Gate site in front of it), farm
-  software, and other marketing sites along the way.
-passionsHeading: What I’m passionate about
+featuredHeading: Work
+featuredLead: What I've been building lately.
+passionsHeading: What I'm passionate about
 passions:
-  - title: Product that helps
+  - title: Building useful tools
     body: >-
-      My main goal is to build useful tools for people — software that solves
-      real world problems, not demos that look good and sit unused.
+      My main goal is to build tools that help people. Northstead helps wholesale
+      nurseries keep track of their inventory and orders.
     href: /work/northstead
-  - title: Tools for real work
+  - title: Software for daily work
     body: >-
-      A lot of that shows up in nurseries, farms, and clubs — inventory, orders,
-      logs, membership. Things people reach for in the middle of a workday.
+      Most of what I build gets used on the job, for things like inventory,
+      orders, spray records, and memberships.
     href: /work/the-st-james
-  - title: Less busywork
+  - title: Using AI for paperwork
     body: >-
-      When AI helps, I like using it to clear paperwork — imports, logs,
-      content — so people can stay on the work that matters.
+      In Tierra Ag you say what you did, and it drafts the record for you to
+      confirm.
     href: /work/tierra-ag
 
-ctaHeading: Want to talk?
-ctaBody: >-
-  If you’re working on a product or a tool for a real business, I’d love to hear
-  about it.
+ctaHeading: Get in touch
+ctaBody: If you're building something and want to talk about it, send me a message.
 ctaLabel: Contact me
 ctaHref: /contact
